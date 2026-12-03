@@ -1,8 +1,12 @@
+;; The ClojureScript compiler is not a runtime dependency: a JVM consumer never
+;; loads it, and with Closure it is ~25 MB of classpath. A cljs consumer brings
+;; its own compiler; this repository's cljs builds get it from :cljs and
+;; :cljs-test.
 {:paths   ["src"]
  :deps    {org.clojure/clojure       {:mvn/version "1.11.1"}
-           org.clojure/clojurescript {:mvn/version "1.11.60"}
            org.clojure/core.async    {:mvn/version "1.6.681"}}
- :aliases {:cljs   {:extra-deps  {thheller/shadow-cljs {:mvn/version "2.20.20"}
+ :aliases {:cljs   {:extra-deps  {org.clojure/clojurescript {:mvn/version "1.11.60"}
+                                  thheller/shadow-cljs {:mvn/version "2.20.20"}
                                   binaryage/devtools   {:mvn/version "1.0.6"}}
                     :extra-paths ["test"]}
            :test   {:extra-deps  {lambdaisland/kaocha                  {:mvn/version "1.77.1236"}
@@ -17,6 +21,7 @@
                                   :dirs ["test"]}
                       :exec-fn cognitect.test-runner.api/test}
            :cljs-test {:extra-paths ["test"]
+                       :extra-deps {org.clojure/clojurescript {:mvn/version "1.11.60"}}
                        :main-opts ["-m" "cljs.main" "-t" "node" "-m" "superv.node-runner"]}
            :build  {:deps       {io.github.seancorfield/build-clj {:git/tag "v0.6.7"
                                                                    :git/sha "22c2d09"}

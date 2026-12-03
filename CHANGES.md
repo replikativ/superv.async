@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- `org.clojure/clojurescript` is no longer a runtime dependency, so JVM
+  consumers no longer get the ClojureScript compiler and Closure (~25 MB) on
+  their classpath. A ClojureScript consumer provides the compiler itself, as
+  shadow-cljs projects and any project declaring `org.clojure/clojurescript`
+  already do. The `:cljs` and `:cljs-test` aliases carry it for this
+  repository's own builds.
 - export a clj-kondo configuration. The macros take a supervisor as their
   first argument, which clj-kondo cannot interpret on its own: `go-loop-try`,
   `go-loop-try-`, `go-loop-super` and `go-for` put it where the binding vector
